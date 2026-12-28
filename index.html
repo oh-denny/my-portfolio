@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="./assets/css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="./assets/js/site.js" defer></script>
+  <script src="./assets/js/works.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -89,32 +90,55 @@
 
     <section class="work" id="work">
       <div class="wrap">
-        <h2>Figures and tools I have made</h2>
-        <div class="gallery" tabindex="0" role="group" aria-label="Figures and tools">
-        <figure>
-          <div class="frame"><img src="./assets/images/portfolio/single-cell.png" alt="UMAP with eleven colored cell clusters" width="754" height="588" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Single-cell RNA-seq</strong><br><span>BD Rhapsody data, from CBCL and FASTQ to Seurat in R.</span></figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img src="./assets/images/portfolio/cell-communication.png" alt="Dot plot of ligand and receptor pairs" width="930" height="848" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Cell communication</strong><br><span>Receptor and ligand interactions between single-cell populations.</span></figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img src="./assets/images/portfolio/clustering.png" alt="Heat map of gene expression per cluster" width="724" height="458" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Hierarchical clustering</strong><br><span>Marker genes per cluster, drawn with ggplot2 in R.</span></figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img src="./assets/images/portfolio/pca.png" alt="PCA biplot with variable contributions" width="1200" height="796" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Principal component analysis</strong><br><span>The components that explain the variability in the data.</span></figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img src="./assets/images/portfolio/relative-effect.png" alt="Four line charts of relative effect by gene" width="820" height="636" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Relative effect analysis</strong><br><span>MANOVA, with bootstrap confidence intervals.</span></figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img src="./assets/images/portfolio/loinc.png" alt="Web app that searches translated LOINC codes" width="1300" height="772" loading="lazy" decoding="async"></div>
-          <figcaption><strong>LOINC translation back-end</strong><br><span>API and SQL database for health data standards in Brazil, for ITPS.</span></figcaption>
-        </figure>
+        <h2>Figures from my work</h2>
+        <div class="show" id="show">
+          <div class="slides">
+            <canvas class="scene" role="img" aria-label="Illustration of gut villi and a regulatory T cell with HIF-1α entering its nucleus"></canvas>
+            <figure class="on" data-bg="#7d2f45" data-scene="Illustration of gut villi and a regulatory T cell with HIF-1α entering its nucleus" data-pan>
+              <div class="frame"><img src="./assets/images/portfolio/hif1a-workflow.png" alt="Workflow from public count matrices to a simulated HIF1A knockout" width="2000" height="677" loading="lazy" decoding="async"></div>
+              <figcaption><h3>HIF-1α in Crohn's disease</h3><p>Single-cell reanalysis of human ileal T cells (GSE209832), with Monocle 2 pseudotime and a simulated HIF1A knockout in CellOracle.</p>
+              <p class="show-links"><a href="https://github.com/oh-denny/HIF1A-RORgt-Crohns" target="_blank" rel="noopener">Code on GitHub</a><a href="https://doi.org/10.64898/2026.08.11.744213" target="_blank" rel="noopener">Preprint</a></p></figcaption>
+            </figure>
+            <figure data-bg="#2a5296" data-scene="Illustration of a lung alveolus where a Th17 cell, neutrophils and a macrophage surround Paracoccidioides yeast">
+              <div class="frame"><img src="./assets/images/portfolio/relative-effect.png" alt="Four line charts of relative effect by gene, comparing treatment groups" width="820" height="636" loading="lazy" decoding="async"></div>
+              <figcaption><h3>Checkpoint blockade and Th17 cells</h3><p>Lung single-cell RNA-seq in paracoccidioidomycosis under CTLA-4 and PD-1 blockade. Relative effects by gene, with bootstrap confidence intervals.</p>
+              <p class="show-links"><a href="https://github.com/oh-denny/Checkpoint-Th17-PCM" target="_blank" rel="noopener">Code on GitHub</a><a href="https://doi.org/10.64898/2026.01.21.700363" target="_blank" rel="noopener">Preprint</a></p></figcaption>
+            </figure>
+            <figure data-bg="#1f5a63" data-scene="Illustration of single cells falling into microwells with barcoded beads">
+              <div class="frame"><img src="./assets/images/portfolio/single-cell.png" alt="UMAP with eleven colored cell clusters" width="754" height="588" loading="lazy" decoding="async"></div>
+              <figcaption><h3>Single-cell RNA-seq</h3><p>BD Rhapsody data, from CBCL and FASTQ to Seurat in R.</p></figcaption>
+            </figure>
+            <figure data-bg="#513d80" data-scene="Illustration of a macrophage sending ligands to receptors on a T cell">
+              <div class="frame"><img src="./assets/images/portfolio/cell-communication.png" alt="Dot plot of ligand and receptor pairs" width="930" height="848" loading="lazy" decoding="async"></div>
+              <figcaption><h3>Cell communication</h3><p>Receptor and ligand interactions between single-cell populations.</p></figcaption>
+            </figure>
+            <figure data-bg="#22523f" data-scene="Illustration of RNA polymerase reading DNA and releasing mRNA">
+              <div class="frame"><img src="./assets/images/portfolio/clustering.png" alt="Heat map of gene expression per cluster" width="724" height="458" loading="lazy" decoding="async"></div>
+              <figcaption><h3>Hierarchical clustering</h3><p>Marker genes per cluster, drawn with ggplot2 in R.</p></figcaption>
+            </figure>
+            <figure data-bg="#8a3a24" data-scene="Illustration of autoantibodies binding to a platelet in the blood">
+              <div class="frame"><img src="./assets/images/portfolio/pca.png" alt="PCA biplot with autoantibody contributions" width="1200" height="796" loading="lazy" decoding="async"></div>
+              <figcaption><h3>Principal component analysis</h3><p>Autoantibodies that explain the variability between patients, by severity and age.</p></figcaption>
+            </figure>
+            <div class="show-views"><button type="button" aria-pressed="true">Biology</button><button type="button" aria-pressed="false">Data</button></div>
+          </div>
+          <div class="show-side">
+            <ol class="show-list">
+            <li><button type="button">HIF-1α in Crohn's disease</button></li>
+            <li><button type="button">Checkpoint blockade and Th17 cells</button></li>
+            <li><button type="button">Single-cell RNA-seq</button></li>
+            <li><button type="button">Cell communication</button></li>
+            <li><button type="button">Hierarchical clustering</button></li>
+            <li><button type="button">Principal component analysis</button></li>
+            </ol>
+            <div class="show-ctl">
+              <button type="button" data-step="-1" aria-label="Previous work"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 3L5 9l6 6"/></svg></button>
+              <button type="button" data-step="1" aria-label="Next work"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg></button>
+              <button type="button" class="show-play" aria-label="Pause slideshow"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+              <span class="show-count">1 / 6</span>
+            </div>
+            <div class="show-bar" aria-hidden="true"><i></i></div>
+          </div>
         </div>
       </div>
     </section>
@@ -158,7 +182,7 @@
           <span class="t">Calcium sensing receptor GPCR-autoantibody signaling and mechanistic studies of calcium-homeostasis in hemodialysis and kidney transplant patients</span>
           <span class="m">Frontiers in Immunology, 2026</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1038/s41540-026-00795-z">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/42834098/">
           <span class="t">Systems biology analysis reveals miRNA–mRNA networks associated with cardiomyocyte responses to SARS-CoV-2 infection</span>
           <span class="m">npj Systems Biology and Applications, 2026</span>
         </a></li>
@@ -166,15 +190,15 @@
           <span class="t">Visceral leishmaniasis associated with bone marrow failure in myelodysplastic syndrome: case report</span>
           <span class="m">Discover Medicine, 2026</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1016/j.clim.2026.110711">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/42097348/">
           <span class="t">Inherited IFNAR1 structural deficiency in severe adverse events following yellow fever vaccination</span>
           <span class="m">Clinical Immunology, 2026</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1155/jimr/5457670">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/42138310/">
           <span class="t">Induction of HIV-Specific T Cell Responses Using αDC1 Pulsed With Conserved HIV-1 Peptides</span>
           <span class="m">Journal of Immunology Research, 2026</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1016/j.isci.2026.114781">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/41704760/">
           <span class="t">Integrative analysis reveals the autoantibodyome neuroimmune signature of neurodegeneration</span>
           <span class="m">iScience, 2026</span>
         </a></li>
@@ -194,55 +218,55 @@
           <span class="t">HTLV-1-Induced Neuroimmunome Correlates with Disease Progression and Severity</span>
           <span class="m">bioRxiv, 2026<b>Preprint</b></span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1038/s41398-025-03776-8">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/41315193/">
           <span class="t">Integrative neuroimmunology reveals leukocyte-expressing PAX6 as a critical predictor of major depressive disorder</span>
           <span class="m">Translational Psychiatry, 2025</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1038/s41541-025-01148-3">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/40456760/">
           <span class="t">COVID-19 vaccination atlas using an integrative systems vaccinology approach</span>
           <span class="m">npj Vaccines, 2025</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3389/fimmu.2025.1509805">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/40270958/">
           <span class="t">Integrative immunology identified interferome signatures in uveitis and systemic disease-associated uveitis</span>
           <span class="m">Frontiers in Immunology, 2025</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1016/j.bbi.2025.05.015">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/40389038/">
           <span class="t">The greater splanchnic nerve preferentially regulates neutrophils over macrophages in a rat model of septic peritonitis</span>
           <span class="m">Brain, Behavior, and Immunity, 2025</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3389/fimmu.2025.1540341">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/40496870/">
           <span class="t">Long COVID-19 autoantibodies and their potential effect on fertility</span>
           <span class="m">Frontiers in Immunology, 2025</span>
         </a></li>
-        <li data-k="f"><a href="https://doi.org/10.1038/s41540-025-00488-z">
+        <li data-k="f"><a href="https://pubmed.ncbi.nlm.nih.gov/39805853/">
           <span class="t">Dysregulated autoantibodies targeting AGTR1 are associated with the accumulation of COVID-19 symptoms</span>
           <span class="m">npj Systems Biology and Applications, 2025<b>Shared first author</b></span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1016/j.clim.2025.110454">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/39956166/">
           <span class="t">Stimulation of endothelin-1 production by autoantibodies present in patients with scleroderma renal crisis</span>
           <span class="m">Clinical Immunology, 2025</span>
         </a></li>
-        <li data-k="l"><a href="https://doi.org/10.1038/s41598-025-98542-7">
+        <li data-k="l"><a href="https://pubmed.ncbi.nlm.nih.gov/40269178/">
           <span class="t">Gene regulatory networks analysis for the discovery of prognostic genes in gliomas</span>
           <span class="m">Scientific Reports, 2025<b>Shared last author</b></span>
         </a></li>
-        <li data-k="l"><a href="https://doi.org/10.1093/stcltm/szaf037">
+        <li data-k="l"><a href="https://pubmed.ncbi.nlm.nih.gov/41015943/">
           <span class="t">Artificial intelligence and systems biology analysis in stem cell research and therapeutics development</span>
           <span class="m">Stem Cells Translational Medicine, 2025<b>Shared last author</b></span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3389/fimmu.2024.1347318">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/38500881/">
           <span class="t">Blocking the CTLA-4 and PD-1 pathways during pulmonary paracoccidioidomycosis improves immunity…</span>
           <span class="m">Frontiers in Immunology, 2024</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3389/fimmu.2024.1282754">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/38444851/">
           <span class="t">Immunological signatures unveiled by integrative systems vaccinology characterization of dengue vaccination trials and natural infection</span>
           <span class="m">Frontiers in Immunology, 2024</span>
         </a></li>
-        <li data-k="l"><a href="https://doi.org/10.1093/stmcls/sxae054">
+        <li data-k="l"><a href="https://pubmed.ncbi.nlm.nih.gov/39230167/">
           <span class="t">The global evolution and impact of systems biology and artificial intelligence in stem cell research and therapeutics development: a scoping review</span>
           <span class="m">Stem Cells, 2024<b>Shared last author</b></span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3390/life14030320">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/38541647/">
           <span class="t">The Impact of Diabetes Education on Continuous Glucose Monitoring in SUS-Dependent Patients in a Northeastern Brazilian City</span>
           <span class="m">Life (Basel), 2024</span>
         </a></li>
@@ -254,23 +278,23 @@
           <span class="t">Immunophenotype signatures in acute leukemias unveiled by integrative systems immunology</span>
           <span class="m">medRxiv, 2024<b>Preprint</b></span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1002/jmv.28450">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/36597912/">
           <span class="t">Integrative systems immunology uncovers molecular networks of the cell cycle that stratify COVID-19 severity</span>
           <span class="m">Journal of Medical Virology, 2023</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1016/j.autrev.2023.103310">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/36906052/">
           <span class="t">Autoantibodies targeting G protein-coupled receptors: report of the 4th international symposium</span>
           <span class="m">Autoimmunity Reviews, 2023</span>
         </a></li>
-        <li data-k="f"><a href="https://doi.org/10.3389/fimmu.2023.1200180">
+        <li data-k="f"><a href="https://pubmed.ncbi.nlm.nih.gov/37415976/">
           <span class="t">Systematic review and meta-analysis of cell therapy for COVID-19: global clinical trial landscape…</span>
           <span class="m">Frontiers in Immunology, 2023<b>Shared first author</b></span>
         </a></li>
-        <li data-k="f"><a href="https://doi.org/10.1038/s41514-023-00118-0">
+        <li data-k="f"><a href="https://pubmed.ncbi.nlm.nih.gov/37620330/">
           <span class="t">Severe COVID-19 patients exhibit elevated levels of autoantibodies targeting cardiolipin and platelet glycoprotein with age</span>
           <span class="m">npj Aging, 2023<b>Shared first author</b></span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3389/fpubh.2023.1095162">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/37304100/">
           <span class="t">A higher number of SARS-CoV-2 infections in quilombola communities than in the local population in Brazil</span>
           <span class="m">Frontiers in Public Health, 2023</span>
         </a></li>
@@ -278,67 +302,67 @@
           <span class="t">Mesenchymal Stem/Stromal Cells: systematic review and meta-analysis of cell therapy for COVID-19 (abstract)</span>
           <span class="m">Cytotherapy, 2023<b>Shared first author</b></span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3389/fcimb.2023.1182257">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/37588055/">
           <span class="t">Rare genetic variants involved in multisystem inflammatory syndrome in children: a multicenter Brazilian cohort study</span>
           <span class="m">Frontiers in Cellular and Infection Microbiology, 2023</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3389/fimmu.2023.1243516">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/37638052/">
           <span class="t">Interferome signature dynamics during the anti-dengue immune response</span>
           <span class="m">Frontiers in Immunology, 2023</span>
         </a></li>
-        <li data-k="f"><a href="https://doi.org/10.3389/fimmu.2023.1289744">
+        <li data-k="f"><a href="https://pubmed.ncbi.nlm.nih.gov/37965310/">
           <span class="t">Autoantibodies from patients with kidney allograft vasculopathy stimulate a proinflammatory switch in endothelial cells and monocytes</span>
           <span class="m">Frontiers in Immunology, 2023<b>Shared first author</b></span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1002/jmv.29042">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/37885152/">
           <span class="t">Neuroimmunology of rabies: New insights into an ancient disease</span>
           <span class="m">Journal of Medical Virology, 2023</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3390/life13091925">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/37763328/">
           <span class="t">COVID-19 Vaccination and Serological Profile of a Brazilian University Population</span>
           <span class="m">Life (Basel), 2023</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1002/jmv.28538">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/36722456/">
           <span class="t">Cross-sectional analysis reveals autoantibody signatures associated with COVID-19 severity</span>
           <span class="m">Journal of Medical Virology, 2023</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3390/cells11050847">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/35269470/">
           <span class="t">Severe COVID-19 Shares a Common Neutrophil Activation Signature with Other Acute Inflammatory States</span>
           <span class="m">Cells, 2022</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1038/s41467-022-28905-5">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/35264564/">
           <span class="t">Autoantibodies targeting GPCRs and RAS-related molecules associate with COVID-19 severity</span>
           <span class="m">Nature Communications, 2022</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.3389/fimmu.2022.981532">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/36238301/">
           <span class="t">Dysregulated autoantibodies targeting vaso- and immunoregulatory receptors in Post COVID Syndrome correlate with symptom severity</span>
           <span class="m">Frontiers in Immunology, 2022</span>
         </a></li>
-        <li data-k="f"><a href="https://doi.org/10.1016/j.heliyon.2022.e11368">
+        <li data-k="f"><a href="https://pubmed.ncbi.nlm.nih.gov/36349284/">
           <span class="t">Cross-sectional analysis of students and school workers reveals a high number of asymptomatic SARS-CoV-2 infections during school reopening</span>
           <span class="m">Heliyon, 2022<b>Shared first author</b></span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1186/s12939-021-01392-8">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/33509206/">
           <span class="t">High prevalence of anti-SARS-CoV-2 IgG antibody in the Xikrin of Bacajá (Kayapó) indigenous population in the Brazilian Amazon</span>
           <span class="m">International Journal for Equity in Health, 2021</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1172/jci.insight.147535">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/34027897/">
           <span class="t">The relationship between cytokine and neutrophil gene network distinguishes SARS-CoV-2-infected patients by sex and age</span>
           <span class="m">JCI Insight, 2021</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1038/s41522-021-00237-0">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/34354062/">
           <span class="t">The structure of Brazilian Amazonian gut microbiomes in the process of urbanisation</span>
           <span class="m">npj Biofilms and Microbiomes, 2021</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1371/journal.pntd.0009575">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/34351896/">
           <span class="t">The clinical spectrum and immunopathological mechanisms underlying ZIKV-induced neurological manifestations</span>
           <span class="m">PLoS Neglected Tropical Diseases, 2021</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1038/s41598-021-99838-0">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/34645905/">
           <span class="t">The network interplay of interferon and Toll-like receptor signaling pathways in the anti-Candida immune response</span>
           <span class="m">Scientific Reports, 2021</span>
         </a></li>
-        <li data-k=""><a href="https://doi.org/10.1002/jmv.27487">
+        <li data-k=""><a href="https://pubmed.ncbi.nlm.nih.gov/34845731/">
           <span class="t">COVID-19 vaccinations: The unknowns, challenges, and hopes</span>
           <span class="m">Journal of Medical Virology, 2021</span>
         </a></li>
